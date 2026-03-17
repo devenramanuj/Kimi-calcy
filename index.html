@@ -3,856 +3,720 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎙️ દેવ કેલ્ક્યુલેટર</title>
+    <title>Dev Calcy - સ્માર્ટ કેલ્ક્યુલેટર</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap');
-        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
-            font-family: 'Noto Sans Gujarati', sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
         }
-        
+
         .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.98);
+            background: rgba(255, 255, 255, 0.95);
             border-radius: 30px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
         }
-        
-        .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            padding: 30px;
+
+        .app-header {
             text-align: center;
+            margin-bottom: 20px;
         }
-        
-        .header h1 {
-            font-size: 2em;
-            font-weight: 800;
+
+        .app-title {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 10px;
         }
-        
-        .header p {
-            font-size: 1.1em;
-            opacity: 0.9;
-        }
-        
-        .developer {
-            background: #f3f4f6;
-            padding: 12px;
-            text-align: center;
-            border-bottom: 3px solid #e5e7eb;
-            font-weight: 600;
-            color: #4b5563;
-            font-size: 0.9em;
-        }
-        
-        .developer span {
-            color: #7c3aed;
-            font-weight: 700;
-        }
-        
-        .mic-container {
-            text-align: center;
-            padding: 30px;
-            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-        }
-        
-        .mic-btn {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: none;
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-            color: white;
-            font-size: 2.5em;
-            cursor: pointer;
-            box-shadow: 0 15px 35px rgba(239, 68, 68, 0.4);
-            transition: all 0.3s ease;
-            animation: pulse 2s infinite;
-            margin-bottom: 15px;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-        
-        .mic-btn.listening {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            animation: listening 1s infinite;
-        }
-        
-        @keyframes listening {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            50% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
-        }
-        
-        .status {
-            font-size: 1.2em;
-            color: #065f46;
-            font-weight: 600;
-            min-height: 30px;
-        }
-        
-        .tabs {
+
+        .mode-switcher {
             display: flex;
-            background: #f3f4f6;
-            padding: 10px;
-            gap: 10px;
-        }
-        
-        .tab {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            background: white;
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 1.1em;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: #4b5563;
-        }
-        
-        .tab.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .tab-content {
-            display: none;
-            padding: 30px;
-        }
-        
-        .tab-content.active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        /* Normal Calculator Styles */
-        .calc-display {
-            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
-            color: #10b981;
-            font-size: 2.5em;
-            padding: 25px;
+            background: #f0f0f0;
             border-radius: 15px;
-            text-align: right;
+            padding: 5px;
             margin-bottom: 20px;
-            font-family: 'Courier New', monospace;
-            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #666;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Standard Calculator Styles */
+        .calculator-section {
+            display: none;
+        }
+
+        .calculator-section.active {
+            display: block;
+        }
+
+        .display {
+            background: #1a1a2e;
+            color: #00ff88;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            text-align: right;
+            font-size: 36px;
+            font-weight: bold;
             min-height: 80px;
             word-wrap: break-word;
-            overflow-x: auto;
+            overflow-wrap: break-word;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+            position: relative;
         }
-        
-        .calc-grid {
+
+        .mic-btn {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(238, 90, 36, 0.4);
+        }
+
+        .mic-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .mic-btn.listening {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.2); }
+        }
+
+        .keypad {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 12px;
         }
-        
-        .calc-btn {
-            padding: 20px;
-            font-size: 1.3em;
+
+        .key {
+            padding: 25px;
+            font-size: 28px;
             border: none;
             border-radius: 15px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: inherit;
-            font-weight: 700;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
-        
-        .calc-btn.number {
-            background: #f3f4f6;
-            color: #1f2937;
+
+        .key:active {
+            transform: scale(0.95);
         }
-        
-        .calc-btn.operator {
-            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+
+        .key-number {
+            background: #ffffff;
+            color: #333;
+        }
+
+        .key-number:hover {
+            background: #f0f0f0;
+        }
+
+        .key-operator {
+            background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
         }
-        
-        .calc-btn.function {
-            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+
+        .key-operator:hover {
+            opacity: 0.9;
+        }
+
+        .key-function {
+            background: #ff6b6b;
             color: white;
         }
-        
-        .calc-btn.equals {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+        .key-equals {
+            background: linear-gradient(135deg, #00b894, #00cec9);
             color: white;
             grid-column: span 2;
         }
-        
-        .calc-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-        }
-        
-        .calc-btn:active {
-            transform: translateY(-1px);
-        }
-        
-        /* Loan Calculator Styles */
-        .loan-section {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-            padding: 25px;
-            border-radius: 20px;
-            border: 2px solid #f59e0b;
-        }
-        
-        .input-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr auto;
-            gap: 20px;
-            margin-bottom: 25px;
-            align-items: end;
-        }
-        
-        .input-group {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .input-group label {
-            font-weight: 700;
-            color: #92400e;
-            margin-bottom: 8px;
-            font-size: 1.1em;
-        }
-        
-        .input-group input {
-            padding: 15px;
-            border: 2px solid #f59e0b;
-            border-radius: 12px;
-            font-size: 1.1em;
-            font-family: inherit;
-        }
-        
-        .days-box {
-            background: #d97706;
-            color: white;
-            padding: 15px 25px;
-            border-radius: 12px;
-            text-align: center;
-        }
-        
-        .days-box .label {
-            font-size: 0.9em;
-            opacity: 0.9;
-        }
-        
-        .days-box .value {
-            font-size: 1.8em;
-            font-weight: 800;
-        }
-        
-        .financial-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-        
-        .calculate-btn {
-            width: 100%;
-            padding: 20px;
-            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-            color: white;
-            border: none;
-            border-radius: 15px;
-            font-size: 1.4em;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
-        }
-        
-        .calculate-btn:hover {
-            transform: translateY(-3px);
-        }
-        
-        .result-section {
-            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
-            padding: 25px;
-            border-radius: 20px;
-            border: 3px solid #8b5cf6;
-            margin-top: 25px;
+
+        /* Interest Calculator Styles */
+        .interest-section {
             display: none;
         }
-        
-        .result-section.show {
+
+        .interest-section.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .calculate-interest-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .calculate-interest-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result-card.show {
             display: block;
             animation: slideUp 0.5s ease;
         }
-        
+
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        
-        .result-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-        
+
         .result-item {
-            background: white;
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
-        
-        .result-item.full {
-            grid-column: span 2;
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-            color: white;
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
         }
-        
+
         .result-label {
-            font-size: 0.9em;
-            color: #6b7280;
-            margin-bottom: 5px;
+            color: #aaa;
+            font-size: 14px;
         }
-        
-        .result-item.full .result-label {
-            color: #fecaca;
-        }
-        
+
         .result-value {
-            font-size: 1.4em;
-            font-weight: 800;
-            color: #1f2937;
+            font-weight: bold;
+            font-size: 16px;
+            color: #00ff88;
         }
-        
-        .result-item.full .result-value {
-            color: white;
-            font-size: 1.8em;
+
+        .result-value.total {
+            color: #ffd700;
+            font-size: 20px;
         }
-        
-        .formula-box {
-            background: #f3f4f6;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 15px;
-            text-align: center;
-            font-family: monospace;
-            color: #4b5563;
-            border-left: 4px solid #8b5cf6;
-        }
-        
-        .history-section {
-            margin-top: 25px;
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .history-title {
-            font-weight: 700;
-            color: #374151;
-            margin-bottom: 15px;
-            font-size: 1.2em;
-        }
-        
-        .history-item {
-            padding: 10px;
-            border-bottom: 1px solid #e5e7eb;
-            color: #4b5563;
-            font-size: 0.9em;
-        }
-        
-        .clear-btn {
-            background: #ef4444;
+
+        .speak-btn {
+            background: linear-gradient(135deg, #00b894, #00cec9);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
+            padding: 12px 20px;
+            border-radius: 25px;
             cursor: pointer;
-            font-family: inherit;
+            margin-top: 15px;
+            width: 100%;
+            font-size: 16px;
             font-weight: 600;
-            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        
-        @media (max-width: 768px) {
-            .calc-grid {
-                gap: 8px;
-            }
-            .calc-btn {
+
+        .history {
+            margin-top: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .clear-history {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
                 padding: 15px;
-                font-size: 1.1em;
             }
-            .input-grid, .financial-grid {
-                grid-template-columns: 1fr;
+            
+            .key {
+                padding: 20px;
+                font-size: 24px;
             }
-            .days-box {
-                width: 100%;
+            
+            .display {
+                font-size: 28px;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>🎙️ બોલતું-સાંભળતું કેલ્ક્યુલેટર</h1>
-            <p>બોલો, સાંભળો અને ગણતરી કરો!</p>
+        <div class="app-header">
+            <h1 class="app-title">Dev Calcy</h1>
         </div>
-        
-        <div class="developer">
-            🛠️ Develop by <span>Devendra Ramanuj</span> | 📞 Mo. 9276505035
+
+        <div class="mode-switcher">
+            <button class="mode-btn active" onclick="switchMode('standard')">સામાન્ય</button>
+            <button class="mode-btn" onclick="switchMode('interest')">વ્યાજ ગણતરી</button>
         </div>
-        
-        <!-- Voice Control Section -->
-        <div class="mic-container">
-            <button class="mic-btn" id="micBtn" onclick="toggleSpeech()">🎤</button>
-            <div class="status" id="status">માઇક દબાવો અને બોલો...</div>
-        </div>
-        
-        <!-- Tabs -->
-        <div class="tabs">
-            <button class="tab active" onclick="switchTab('normal')">🔢 સાદું</button>
-            <button class="tab" onclick="switchTab('loan')">💰 લોન/વ્યાજ</button>
-        </div>
-        
-        <!-- Normal Calculator -->
-        <div class="tab-content active" id="normalTab">
-            <div class="calc-display" id="calcDisplay">0</div>
-            <div class="calc-grid">
-                <button class="calc-btn function" onclick="clearCalc()">C</button>
-                <button class="calc-btn function" onclick="deleteLast()">⌫</button>
-                <button class="calc-btn function" onclick="appendOperator('%')">%</button>
-                <button class="calc-btn operator" onclick="appendOperator('/')">÷</button>
-                
-                <button class="calc-btn number" onclick="appendNumber('7')">7</button>
-                <button class="calc-btn number" onclick="appendNumber('8')">8</button>
-                <button class="calc-btn number" onclick="appendNumber('9')">9</button>
-                <button class="calc-btn operator" onclick="appendOperator('*')">×</button>
-                
-                <button class="calc-btn number" onclick="appendNumber('4')">4</button>
-                <button class="calc-btn number" onclick="appendNumber('5')">5</button>
-                <button class="calc-btn number" onclick="appendNumber('6')">6</button>
-                <button class="calc-btn operator" onclick="appendOperator('-')">−</button>
-                
-                <button class="calc-btn number" onclick="appendNumber('1')">1</button>
-                <button class="calc-btn number" onclick="appendNumber('2')">2</button>
-                <button class="calc-btn number" onclick="appendNumber('3')">3</button>
-                <button class="calc-btn operator" onclick="appendOperator('+')">+</button>
-                
-                <button class="calc-btn number" onclick="appendNumber('0')">0</button>
-                <button class="calc-btn number" onclick="appendNumber('.')">.</button>
-                <button class="calc-btn equals" onclick="calculate()">=</button>
-            </div>
-            
-            <div class="history-section">
-                <div class="history-title">📜 ગણતરી ઇતિહાસ</div>
-                <div id="calcHistory"></div>
-                <button class="clear-btn" onclick="clearCalcHistory()">સાફ કરો</button>
-            </div>
-        </div>
-        
-        <!-- Loan Calculator -->
-        <div class="tab-content" id="loanTab">
-            <div class="loan-section">
-                <div class="input-grid">
-                    <div class="input-group">
-                        <label>📅 ઉપાડ તારીખ</label>
-                        <input type="date" id="startDate" onchange="calculateDays()">
-                    </div>
-                    <div class="input-group">
-                        <label>📅 ભરપાઈ તારીખ</label>
-                        <input type="date" id="endDate" onchange="calculateDays()">
-                    </div>
-                    <div class="days-box">
-                        <div class="label">કુલ દિવસો</div>
-                        <div class="value" id="totalDays">0</div>
-                    </div>
-                </div>
-                
-                <div class="financial-grid">
-                    <div class="input-group">
-                        <label>💵 મુદ્દલ રકમ (₹)</label>
-                        <input type="number" id="principal" placeholder="ઉદા. 50000">
-                    </div>
-                    <div class="input-group">
-                        <label>📊 વાર્ષિક વ્યાજ દર (%)</label>
-                        <input type="number" id="interestRate" placeholder="ઉદા. 12" step="0.01">
-                    </div>
-                </div>
-                
-                <button class="calculate-btn" onclick="calculateLoan()">
-                    🧮 વ્યાજ ગણો
+
+        <!-- Standard Calculator -->
+        <div class="calculator-section active" id="standardMode">
+            <div class="display">
+                <button class="mic-btn" onclick="toggleVoice()" title="બોલો">
+                    🎤
                 </button>
-                
-                <div class="result-section" id="loanResult">
-                    <div class="result-grid">
-                        <div class="result-item">
-                            <div class="result-label">મુદ્દલ રકમ</div>
-                            <div class="result-value" id="resPrincipal">₹0</div>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-label">વ્યાજ દર</div>
-                            <div class="result-value" id="resRate">0%</div>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-label">કુલ દિવસો</div>
-                            <div class="result-value" id="resDays">0</div>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-label">વ્યાજ રકમ</div>
-                            <div class="result-value" id="resInterest" style="color: #dc2626;">₹0</div>
-                        </div>
-                        <div class="result-item full">
-                            <div class="result-label">મુદ્દલ + વ્યાજ = કુલ ભરપાઈ રકમ</div>
-                            <div class="result-value" id="resTotal">₹0</div>
-                        </div>
-                    </div>
-                
-                </div>
+                <span id="displayValue">0</span>
             </div>
             
-            <div class="history-section">
-                <div class="history-title">📜 લોન ઇતિહાસ</div>
-                <div id="loanHistory"></div>
-                <button class="clear-btn" onclick="clearLoanHistory()">સાફ કરો</button>
+            <div class="keypad">
+                <button class="key key-function" onclick="clearDisplay()">C</button>
+                <button class="key key-function" onclick="deleteLast()">⌫</button>
+                <button class="key key-operator" onclick="appendOperator('%')">%</button>
+                <button class="key key-operator" onclick="appendOperator('/')">÷</button>
+                
+                <button class="key key-number" onclick="appendNumber('7')">7</button>
+                <button class="key key-number" onclick="appendNumber('8')">8</button>
+                <button class="key key-number" onclick="appendNumber('9')">9</button>
+                <button class="key key-operator" onclick="appendOperator('*')">×</button>
+                
+                <button class="key key-number" onclick="appendNumber('4')">4</button>
+                <button class="key key-number" onclick="appendNumber('5')">5</button>
+                <button class="key key-number" onclick="appendNumber('6')">6</button>
+                <button class="key key-operator" onclick="appendOperator('-')">−</button>
+                
+                <button class="key key-number" onclick="appendNumber('1')">1</button>
+                <button class="key key-number" onclick="appendNumber('2')">2</button>
+                <button class="key key-number" onclick="appendNumber('3')">3</button>
+                <button class="key key-operator" onclick="appendOperator('+')">+</button>
+                
+                <button class="key key-number" onclick="appendNumber('0')">0</button>
+                <button class="key key-number" onclick="appendNumber('.')">.</button>
+                <button class="key key-equals" onclick="calculate()">=</button>
+            </div>
+
+            <div class="history" id="history">
+                <!-- History items will appear here -->
+            </div>
+        </div>
+
+        <!-- Interest Calculator -->
+        <div class="interest-section" id="interestMode">
+            <div class="input-group">
+                <label>લોન ઉપાડ તારીખ</label>
+                <input type="date" id="startDate" onchange="calculateDays()">
+            </div>
+            
+            <div class="input-group">
+                <label>લોન ભરપાઈ તારીખ</label>
+                <input type="date" id="endDate" onchange="calculateDays()">
+            </div>
+            
+            <div class="input-group">
+                <label>કુલ દિવસો</label>
+                <input type="number" id="totalDays" placeholder="દિવસો" readonly>
+            </div>
+            
+            <div class="input-group">
+                <label>વ્યાજ દર (% વાર્ષિક)</label>
+                <input type="number" id="interestRate" placeholder="દાખલા તરીકે 12" step="0.01">
+            </div>
+            
+            <div class="input-group">
+                <label>મુદ્દલ રકમ (₹)</label>
+                <input type="number" id="principalAmount" placeholder="રકમ દાખલ કરો">
+            </div>
+            
+            <button class="calculate-interest-btn" onclick="calculateInterest()">
+                વ્યાજ ગણો
+            </button>
+            
+            <div class="result-card" id="interestResult">
+                <div class="result-item">
+                    <span class="result-label">મુદ્દલ:</span>
+                    <span class="result-value" id="resPrincipal">₹0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">વ્યાજ:</span>
+                    <span class="result-value" id="resInterest">₹0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">કુલ દિવસો:</span>
+                    <span class="result-value" id="resDays">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">કુલ ભરપાઈ:</span>
+                    <span class="result-value total" id="resTotal">₹0</span>
+                </div>
+                <button class="speak-btn" onclick="speakInterestResult()">
+                    🔊 પરિણામ સાંભળો
+                </button>
             </div>
         </div>
     </div>
 
     <script>
-        // Global Variables
-        let calcHistory = [];
-        let loanHistory = [];
-        let currentInput = '0';
-        let shouldReset = false;
-        let lastWasOperator = false;
-        
-        // Speech Recognition Setup
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        let recognition;
+        let currentValue = '0';
         let isListening = false;
-        
-        if (SpeechRecognition) {
+        let recognition;
+        let calculationHistory = [];
+
+        // Initialize Speech Recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             recognition = new SpeechRecognition();
             recognition.lang = 'gu-IN';
             recognition.continuous = false;
             recognition.interimResults = false;
-            
-            recognition.onstart = function() {
-                isListening = true;
-                document.getElementById('micBtn').classList.add('listening');
-                document.getElementById('status').textContent = 'સાંભળી રહ્યું છું... બોલો!';
-                speak('હું તમને સાંભળી રહ્યો છું');
-            };
-            
-            recognition.onend = function() {
-                isListening = false;
-                document.getElementById('micBtn').classList.remove('listening');
-                document.getElementById('status').textContent = 'માઇક દબાવો અને બોલો...';
-            };
-            
+
             recognition.onresult = function(event) {
                 const transcript = event.results[0][0].transcript;
-                document.getElementById('status').textContent = 'તમે બોલ્યા: "' + transcript + '"';
                 processVoiceCommand(transcript);
+                isListening = false;
+                updateMicButton();
             };
-            
+
             recognition.onerror = function(event) {
-                document.getElementById('status').textContent = 'ભૂલ: ' + event.error;
+                console.error('Speech recognition error', event.error);
+                isListening = false;
+                updateMicButton();
+                speak('કૃપા કરીને ફરીથી પ્રયાસ કરો');
+            };
+
+            recognition.onend = function() {
+                isListening = false;
+                updateMicButton();
             };
         }
-        
-        function toggleSpeech() {
+
+        function toggleVoice() {
             if (!recognition) {
-                alert('તમારા બ્રાઉઝરમાં speech recognition સપોર્ટેડ નથી');
+                speak('માફ કરશો, તમારું બ્રાઉઝર વૉઇસ રેકોગ્નિશન સપોર્ટ નથી કરતું');
                 return;
             }
-            if (isListening) recognition.stop();
-            else recognition.start();
+
+            if (isListening) {
+                recognition.stop();
+                isListening = false;
+            } else {
+                recognition.start();
+                isListening = true;
+                speak('હવે બોલો');
+            }
+            updateMicButton();
         }
-        
-        function speak(text) {
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'gu-IN';
-            utterance.rate = 0.9;
-            window.speechSynthesis.speak(utterance);
+
+        function updateMicButton() {
+            const micBtn = document.querySelector('.mic-btn');
+            if (isListening) {
+                micBtn.classList.add('listening');
+                micBtn.innerHTML = '🔴';
+            } else {
+                micBtn.classList.remove('listening');
+                micBtn.innerHTML = '🎤';
+            }
         }
-        
-        // Voice Command Processing
+
         function processVoiceCommand(command) {
-            const lowerCmd = command.toLowerCase();
-            
-            // Tab switching
-            if (lowerCmd.includes('લોન') || lowerCmd.includes('વ્યાજ') || lowerCmd.includes('બ્યાજ')) {
-                switchTab('loan');
-                speak('લોન કેલ્ક્યુલેટર ખોલ્યું');
-                return;
-            }
-            if (lowerCmd.includes('સાદું') || lowerCmd.includes('નોર્મલ') || lowerCmd.includes('કેલ્ક્યુલેટર')) {
-                switchTab('normal');
-                speak('સાદું કેલ્ક્યુલેટર ખોલ્યું');
-                return;
-            }
-            
-            // Gujarati numbers mapping
-            const gujaratiNumbers = {
+            // Gujarati number words to digits
+            const numberMap = {
                 'શૂન્ય': '0', 'એક': '1', 'બે': '2', 'ત્રણ': '3', 'ચાર': '4',
                 'પાંચ': '5', 'છ': '6', 'સાત': '7', 'આઠ': '8', 'નવ': '9',
-                'દસ': '10', 'અગિયાર': '11', 'બાર': '12', 'તેર': '13', 'ચૌદ': '14',
-                'પંદર': '15', 'સોળ': '16', 'સત્તર': '17', 'અઢાર': '18', 'ઓગણિસ': '19',
-                'વીસ': '20', 'ત્રીસ': '30', 'ચાલીસ': '40', 'પચાસ': '50',
-                'સાઈઠ': '60', 'સિત્તેર': '70', 'એંસી': '80', 'નેવું': '90', 'સો': '100'
+                'દસ': '10', 'વત્તા': '+', 'ઉછેરો': '+', 'બાદબાકી': '-', 'ઓછું': '-',
+                'ગુણાકાર': '*', 'ગુણ્યા': '*', 'ભાગાકાર': '/', 'ભાગ્યા': '/',
+                'સમાન': '=', 'બરાબર': '=', 'સાફ': 'clear', 'ક્લિયર': 'clear'
             };
+
+            let processed = command.toLowerCase();
             
-            let processed = command;
-            for (let [word, num] of Object.entries(gujaratiNumbers)) {
-                processed = processed.replace(new RegExp(word, 'g'), num);
+            // Replace Gujarati words with digits/operators
+            for (let [word, digit] of Object.entries(numberMap)) {
+                processed = processed.split(word).join(digit);
             }
-            
-            // Extract calculation
-            const numbers = processed.match(/\d+/g);
-            const operators = processed.match(/[+\-*/×÷]/g);
-            
-            if (numbers) {
-                if (operators && operators.length > 0) {
-                    let expr = '';
-                    for (let i = 0; i < numbers.length; i++) {
-                        expr += numbers[i];
-                        if (operators[i]) {
-                            let op = operators[i];
-                            if (op === '×') op = '*';
-                            if (op === '÷') op = '/';
-                            expr += op;
-                        }
-                    }
-                    currentInput = expr;
-                    updateCalcDisplay();
-                    calculate();
-                } else {
-                    currentInput = numbers.join('');
-                    updateCalcDisplay();
-                }
-            }
-            
-            // Clear command
-            if (lowerCmd.includes('સાફ') || lowerCmd.includes('ક્લિયર') || lowerCmd.includes('સુધારો')) {
-                clearCalc();
-            }
-        }
-        
-        // Tab Switching
-        function switchTab(tab) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            
-            if (tab === 'normal') {
-                document.querySelectorAll('.tab')[0].classList.add('active');
-                document.getElementById('normalTab').classList.add('active');
-            } else {
-                document.querySelectorAll('.tab')[1].classList.add('active');
-                document.getElementById('loanTab').classList.add('active');
-            }
-        }
-        
-        // Normal Calculator Functions - FIXED
-        function appendNumber(num) {
-            if (shouldReset) {
-                currentInput = '';
-                shouldReset = false;
-            }
-            
-            // If current is 0, replace it unless adding decimal
-            if (currentInput === '0' && num !== '.') {
-                currentInput = num;
-            } else {
-                currentInput += num;
-            }
-            
-            lastWasOperator = false;
-            updateCalcDisplay();
-        }
-        
-        function appendOperator(op) {
-            // Prevent multiple operators in a row
-            if (lastWasOperator) {
-                // Replace last operator
-                currentInput = currentInput.slice(0, -1) + op;
-            } else {
-                if (shouldReset) {
-                    shouldReset = false;
-                }
-                currentInput += op;
-            }
-            
-            lastWasOperator = true;
-            updateCalcDisplay();
-        }
-        
-        function clearCalc() {
-            currentInput = '0';
-            shouldReset = false;
-            lastWasOperator = false;
-            updateCalcDisplay();
-            speak('સાફ કર્યું');
-        }
-        
-        function deleteLast() {
-            if (currentInput.length > 1) {
-                const removed = currentInput.slice(-1);
-                currentInput = currentInput.slice(0, -1);
-                lastWasOperator = ['+', '-', '*', '/', '%'].includes(removed);
-            } else {
-                currentInput = '0';
-                lastWasOperator = false;
-            }
-            updateCalcDisplay();
-        }
-        
-        function updateCalcDisplay() {
-            document.getElementById('calcDisplay').textContent = currentInput;
-        }
-        
-        function calculate() {
-            try {
-                // Don't calculate if ends with operator
-                if (['+', '-', '*', '/', '%'].includes(currentInput.slice(-1))) {
-                    currentInput = currentInput.slice(0, -1);
-                }
-                
-                let expr = currentInput.replace(/×/g, '*').replace(/÷/g, '/');
-                
-                // Handle percentage
-                expr = expr.replace(/(\d+)%/g, '($1/100)');
-                
-                let result = Function('"use strict"; return (' + expr + ')')();
-                
-                if (!isFinite(result) || isNaN(result)) {
-                    throw new Error('Invalid');
-                }
-                
-                // Round to max 4 decimal places
-                result = Math.round(result * 10000) / 10000;
-                
-                addCalcHistory(currentInput + ' = ' + result);
-                speak('જવાબ છે ' + result);
-                
-                currentInput = result.toString();
-                shouldReset = true;
-                lastWasOperator = false;
-                updateCalcDisplay();
-            } catch (e) {
-                document.getElementById('calcDisplay').textContent = 'ભૂલ';
-                speak('ગણતરીમાં ભૂલ');
-                setTimeout(() => { 
-                    currentInput = '0'; 
-                    shouldReset = false;
-                    lastWasOperator = false;
-                    updateCalcDisplay(); 
-                }, 2000);
-            }
-        }
-        
-        function addCalcHistory(item) {
-            calcHistory.unshift(item);
-            if (calcHistory.length > 5) calcHistory.pop();
-            document.getElementById('calcHistory').innerHTML = calcHistory.map(h => 
-                `<div class="history-item">${h}</div>`
-            ).join('');
-        }
-        
-        function clearCalcHistory() {
-            calcHistory = [];
-            document.getElementById('calcHistory').innerHTML = '';
-        }
-        
-        // Loan Calculator Functions
-        function calculateDays() {
-            const start = document.getElementById('startDate').value;
-            const end = document.getElementById('endDate').value;
-            if (start && end) {
-                const diff = Math.ceil((new Date(end) - new Date(start)) / (1000 * 60 * 60 * 24));
-                const days = diff > 0 ? diff : 0;
-                document.getElementById('totalDays').textContent = days;
-                return days;
-            }
-            return 0;
-        }
-        
-        function calculateLoan() {
-            const principal = parseFloat(document.getElementById('principal').value);
-            const rate = parseFloat(document.getElementById('interestRate').value);
-            const days = calculateDays();
-            
-            if (!principal || !rate || !days) {
-                speak('કૃપા કરીને બધી માહિતી ભરો');
+
+            // Extract numbers and operators
+            const numbers = processed.match(/\d+/g) || [];
+            const operators = processed.match(/[+\-*/]/g) || [];
+
+            if (processed.includes('clear') || processed.includes('સાફ')) {
+                clearDisplay();
                 return;
             }
-            
-            const interest = (principal * rate * (days / 365)) / 100;
-            const total = principal + interest;
-            
-            document.getElementById('resPrincipal').textContent = '₹' + principal.toLocaleString('en-IN');
-            document.getElementById('resRate').textContent = rate + '%';
-            document.getElementById('resDays').textContent = days + ' દિવસ';
-            document.getElementById('resInterest').textContent = '₹' + interest.toFixed(2);
-            document.getElementById('resTotal').textContent = '₹' + total.toFixed(2);
-            
-            document.getElementById('loanResult').classList.add('show');
-            
-            const speech = `મુદ્દલ ${principal} રૂપિયા, ${days} દિવસનું વ્યાજ ${interest.toFixed(2)} રૂપિયા. કુલ ${total.toFixed(2)} રૂપિયા`;
-            speak(speech);
-            
-            addLoanHistory({ principal, rate, days, interest: interest.toFixed(2), total: total.toFixed(2) });
+
+            if (numbers.length > 0) {
+                currentValue = numbers[0];
+                if (operators.length > 0 && numbers.length > 1) {
+                    currentValue += operators[0] + numbers[1];
+                }
+                updateDisplay();
+                
+                if (processed.includes('=') || processed.includes('બરાબર')) {
+                    calculate();
+                }
+            }
         }
-        
-        function addLoanHistory(data) {
-            loanHistory.unshift(data);
-            if (loanHistory.length > 5) loanHistory.pop();
-            document.getElementById('loanHistory').innerHTML = loanHistory.map(h => 
-                `<div class="history-item">મુદ્દલ: ₹${h.principal.toLocaleString('en-IN')} | ${h.days} દિવસ | વ્યાજ: ₹${h.interest} | કુલ: ₹${h.total}</div>`
-            ).join('');
+
+        function switchMode(mode) {
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.calculator-section, .interest-section').forEach(sec => sec.classList.remove('active'));
+            
+            if (mode === 'standard') {
+                document.querySelectorAll('.mode-btn')[0].classList.add('active');
+                document.getElementById('standardMode').classList.add('active');
+            } else {
+                document.querySelectorAll('.mode-btn')[1].classList.add('active');
+                document.getElementById('interestMode').classList.add('active');
+            }
         }
-        
-        function clearLoanHistory() {
-            loanHistory = [];
-            document.getElementById('loanHistory').innerHTML = '';
+
+        function appendNumber(num) {
+            if (currentValue === '0') {
+                currentValue = num;
+            } else {
+                currentValue += num;
+            }
+            updateDisplay();
         }
-        
-        // Keyboard support for normal calculator
+
+        function appendOperator(op) {
+            const lastChar = currentValue.slice(-1);
+            if (['+', '-', '*', '/', '%'].includes(lastChar)) {
+                currentValue = currentValue.slice(0, -1) + op;
+            } else {
+                currentValue += op;
+            }
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentValue = '0';
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentValue.length > 1) {
+                currentValue = currentValue.slice(0, -1);
+            } else {
+                currentValue = '0';
+            }
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('displayValue').textContent = currentValue;
+        }
+
+        function calculate() {
+            try {
+                let expression = currentValue.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+                const result = eval(expression);
+                
+                if (!isNaN(result) && isFinite(result)) {
+                    addToHistory(currentValue + ' = ' + result);
+                    currentValue = result.toString();
+                    updateDisplay();
+                    speakResult(result);
+                }
+            } catch (e) {
+                currentValue = 'Error';
+                updateDisplay();
+                setTimeout(() => {
+                    currentValue = '0';
+                    updateDisplay();
+                }, 1500);
+            }
+        }
+
+        function addToHistory(calculation) {
+            calculationHistory.unshift(calculation);
+            if (calculationHistory.length > 5) calculationHistory.pop();
+            
+            const historyDiv = document.getElementById('history');
+            historyDiv.innerHTML = calculationHistory.map((calc, index) => `
+                <div class="history-item">
+                    <span>${calc}</span>
+                    ${index === 0 ? '<button class="clear-history" onclick="clearHistory()">X</button>' : ''}
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            calculationHistory = [];
+            document.getElementById('history').innerHTML = '';
+        }
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'gu-IN';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function speakResult(result) {
+            speak('પરિણામ છે ' + result);
+        }
+
+        // Interest Calculator Functions
+        function calculateDays() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                const diffTime = Math.abs(end - start);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                document.getElementById('totalDays').value = diffDays;
+            }
+        }
+
+        function calculateInterest() {
+            const principal = parseFloat(document.getElementById('principalAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const days = parseInt(document.getElementById('totalDays').value) || 0;
+
+            if (principal > 0 && rate > 0 && days > 0) {
+                // Simple interest calculation: (P * R * T) / 100
+                // T in years = days / 365
+                const interest = (principal * rate * days) / (365 * 100);
+                const total = principal + interest;
+
+                document.getElementById('resPrincipal').textContent = '₹' + principal.toFixed(2);
+                document.getElementById('resInterest').textContent = '₹' + interest.toFixed(2);
+                document.getElementById('resDays').textContent = days;
+                document.getElementById('resTotal').textContent = '₹' + total.toFixed(2);
+                
+                document.getElementById('interestResult').classList.add('show');
+                
+                // Auto speak the result
+                setTimeout(() => speakInterestResult(), 500);
+            } else {
+                speak('કૃપા કરીને બધી માહિતી સાચી દાખલ કરો');
+            }
+        }
+
+        function speakInterestResult() {
+            const principal = document.getElementById('resPrincipal').textContent;
+            const interest = document.getElementById('resInterest').textContent;
+            const total = document.getElementById('resTotal').textContent;
+            const days = document.getElementById('resDays').textContent;
+            
+            const text = `મુદ્દલ રકમ ${principal}, વ્યાજ ${interest}, કુલ દિવસો ${days}, અને કુલ ભરપાઈ રકમ ${total}`;
+            speak(text);
+        }
+
+        // Keyboard support
         document.addEventListener('keydown', (e) => {
-            if (document.getElementById('normalTab').classList.contains('active')) {
+            if (document.getElementById('standardMode').classList.contains('active')) {
                 if (e.key >= '0' && e.key <= '9') appendNumber(e.key);
                 if (e.key === '.') appendNumber('.');
-                if (['+', '-', '*', '/'].includes(e.key)) appendOperator(e.key);
+                if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/' || e.key === '%') appendOperator(e.key);
                 if (e.key === 'Enter' || e.key === '=') calculate();
-                if (e.key === 'Escape') clearCalc();
+                if (e.key === 'Escape') clearDisplay();
                 if (e.key === 'Backspace') deleteLast();
-                if (e.key === '%') appendOperator('%');
             }
         });
-        
-        // Set today's date as default
-        document.getElementById('endDate').valueAsDate = new Date();
     </script>
 </body>
 </html>
